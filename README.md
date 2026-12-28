@@ -1,4 +1,4 @@
-# BioAlign | بایوالاین
+# BioAlign 
 
 **▶ Live Demo:** [https://mohamadasadizade.github.io/bioalign-game/](https://mohamadasadizade.github.io/bioalign-game/)
 
