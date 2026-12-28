@@ -1,8 +1,6 @@
 # BioAlign | بایوالاین
 
-An interactive **bilingual (English / Persian)** biological sequence alignment game inspired by citizen-science projects like Phylo. Behind every colored tile move is a real **Multiple Sequence Alignment (MSA)** engine with affine gap penalties, live Sum-of-Pairs scoring, consensus building, and FASTA/Clustal import & export.
-
-یک بازی دوزبانه (**فارسی / انگلیسی**) هم‌ترازسازی توالی‌های زیستی با موتور واقعی **Sum-of-Pairs**، جریمه شکاف آفین، مقایسه با الگوریتم پایه **Needleman-Wunsch** و ورود/خروجی استاندارد **FASTA / Clustal**.
+An interactive biological sequence alignment game inspired by citizen-science projects like Phylo. Behind every colored tile move is a real **Multiple Sequence Alignment (MSA)** engine with affine gap penalties, live Sum-of-Pairs scoring, consensus building, and FASTA/Clustal import & export.
 
 ## Features
 - **Game View ↔ Bio View** — Play purely by matching jewel colors, or switch instantly to scientific nucleotide/amino-acid view with conservation bars and consensus sequence.
