@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بایوالاین | بازی هم‌ترازسازی توالی‌های زیستی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="3" y="5" width="9" height="9" rx="3" fill="#10b981"/>
+            <rect x="14" y="5" width="9" height="9" rx="3" fill="#0ea5e9"/>
+            <rect x="25" y="5" width="8" height="9" rx="3" fill="#f43f5e" opacity="0.45"/>
+            <rect x="3" y="16" width="9" height="9" rx="3" fill="#10b981"/>
+            <rect x="14" y="16" width="9" height="9" rx="3" fill="#f59e0b"/>
+            <rect x="25" y="16" width="8" height="9" rx="3" fill="#0ea5e9"/>
+            <rect x="3" y="27" width="9" height="5" rx="2.5" fill="#10b981"/>
+            <rect x="14" y="27" width="9" height="5" rx="2.5" fill="#0ea5e9"/>
+            <rect x="25" y="27" width="8" height="5" rx="2.5" fill="#f43f5e"/>
+          </svg>
+        </div>
+        <div>
+          <h1><span id="brand-name">بایوالاین</span> <span class="brand-en">BioAlign</span></h1>
+          <p class="brand-sub" id="brand-sub">بازی کن، در پشت صحنه توالی‌های واقعی را هم‌تراز کن</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button id="btn-lang-fa" class="lang-btn active" type="button">FA</button>
+          <button id="btn-lang-en" class="lang-btn" type="button">EN</button>
+        </div>
+
+        <div class="segmented-view" role="tablist" aria-label="حالت نمایش">
+          <button id="btn-mode-game" class="seg-btn active" role="tab" aria-selected="true" title="نمای رنگارنگ بازی">
+            🎮 نمای بازی
+          </button>
+          <button id="btn-mode-bio" class="seg-btn" role="tab" aria-selected="false" title="نمای علمی زیست‌انفورماتیک">
+            🧬 نمای علمی
+          </button>
+        </div>
+
+        <button id="btn-fasta" class="ghost-btn" title="خروجی یا ورود فایل FASTA">
+          <span>📥</span><span class="btn-label">FASTA</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" title="قطع/وصل صدا" aria-label="صدا">
+          🔊
+        </button>
+        <button id="btn-help" class="icon-btn" title="راهنمای بازی و علم پشت آن" aria-label="راهنما">
+          ?
+        </button>
+      </div>
+    </header>
+
+    <!-- Level Selector Strip -->
+    <nav class="level-strip" id="level-strip" aria-label="مراحل بازی"></nav>
+
+    <!-- Main Play Workspace -->
+    <main class="workspace">
+      <!-- Level Header + Score Bar -->
+      <section class="mission-card glass">
+        <div class="mission-info">
+          <div class="mission-badges">
+            <span id="badge-type" class="pill pill-type">DNA</span>
+            <span id="badge-diff" class="pill pill-diff">آسان</span>
+            <span id="badge-par-status" class="pill pill-status hidden">✨ هم‌ترازی عالی!</span>
+          </div>
+          <h2 id="level-title">پروموتر TATA-box</h2>
+          <p id="level-subtitle" class="mission-sub"></p>
+        </div>
+
+        <div class="score-cluster">
+          <div class="score-main">
+            <div class="score-label" id="score-label">امتیاز هم‌ترازی (SP)</div>
+            <div class="score-value-wrap">
+              <span id="score-current" class="score-value" dir="ltr">0</span>
+              <span id="score-delta" class="score-delta" dir="ltr"></span>
+            </div>
+          </div>
+
+          <div class="score-meta">
+            <div class="stars-row" id="stars-row" aria-label="ستاره‌ها">
+              <span class="star" data-star="1">★</span>
+              <span class="star" data-star="2">★</span>
+              <span class="star" data-star="3">★</span>
+            </div>
+            <div class="par-line">
+              <span id="par-label">هدف الگوریتم:</span> <strong id="score-par">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-track-wrap">
+          <div class="progress-track">
+            <div id="score-bar" class="progress-fill" style="width: 0%"></div>
+            <div id="par-marker" class="par-marker" title="امتیاز الگوریتم پایه"></div>
+          </div>
+          <div class="progress-caption">
+            <span id="conserved-summary">۰ ستون کاملاً هم‌تراز</span>
+            <span id="moves-summary">۰ حرکت</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toolbar -->
+      <section class="toolbar glass">
+        <div class="tool-group" role="radiogroup" aria-label="روش جابجایی کاشی‌ها">
+          <span class="tool-group-label" id="drag-mode-label">حالت کشیدن:</span>
+          <button class="tool-pill active" id="drag-split" data-drag-mode="split" title="باز یا بسته کردن شکاف درست از همین کاشی و هل دادن بقیه">
+            ✂️ باز کردن شکاف
+          </button>
+          <button class="tool-pill" id="drag-segment" data-drag-mode="segment" title="جابجایی یکپارچه یک بلوک پیوسته">
+            🧱 جابجایی بلوک
+          </button>
+          <button class="tool-pill" id="drag-row" data-drag-mode="row" title="لغزش کل ردیف با هم">
+            ↔️ کل ردیف
+          </button>
+        </div>
+
+        <div class="tool-group tool-actions">
+          <button id="btn-letters" class="mini-btn active" title="نمایش یا مخفی کردن حروف روی کاشی‌ها">
+            Aa حروف
+          </button>
+          <button id="btn-undo" class="mini-btn" disabled title="برگشت به حرکت قبل (Ctrl+Z)">
+            ↩️ برگشت
+          </button>
+          <button id="btn-redo" class="mini-btn" disabled title="انجام دوباره (Ctrl+Y)">
+            ↪️ جلو
+          </button>
+          <button id="btn-hint" class="mini-btn hint-btn" title="پیشنهاد یک حرکت واقعی برای افزایش امتیاز">
+            💡 راهنما
+          </button>
+          <button id="btn-add-col" class="mini-btn" title="افزودن یک ستون خالی برای فضای مانور بیشتر">
+            ＋ ستون
+          </button>
+          <button id="btn-trim" class="mini-btn" title="حذف ستون‌های کاملاً خالی">
+            ▤ فشرده
+          </button>
+          <button id="btn-algo" class="mini-btn" title="مشاهده پاسخ الگوریتم پایه برای مقایسه">
+            🤖 پاسخ الگوریتم
+          </button>
+          <button id="btn-reset" class="mini-btn danger" title="بازنشانی مرحله">
+            ↺ شروع مجدد
+          </button>
+        </div>
+      </section>
+
+      <!-- Alignment Board -->
+      <section class="board-card glass">
+        <div class="board-layout">
+          <!-- Fixed Species Labels Column (RTL readable, always visible) -->
+          <div class="species-col" id="species-col">
+            <div class="species-header" id="species-header">گونه / توالی</div>
+            <div id="species-list" class="species-list"></div>
+            <div class="species-footer" id="species-footer-label">اجماع</div>
+          </div>
+
+          <!-- Strictly LTR Scrollable Alignment Grid (5' -> 3' / N -> C) -->
+          <div class="grid-viewport" dir="ltr">
+            <div class="grid-inner" id="grid-inner">
+              <div class="col-conservation-top" id="col-top"></div>
+              <div class="alignment-rows" id="alignment-rows"></div>
+              <div class="consensus-row" id="consensus-row"></div>
+              <div class="bio-bars-row" id="bio-bars-row"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-tip-bar">
+          <span id="live-tip">💡 کاشی‌های هر ردیف را به چپ و راست بکشید تا رنگ‌ها و حروف هم‌ستون شوند. ترتیب واقعی توالی هرگز به هم نمی‌خورد!</span>
+          <span class="direction-badge" id="direction-badge" dir="ltr">5′ → 3′</span>
+        </div>
+      </section>
+
+      <!-- Behind-the-Scenes Real Bioinformatics Panel -->
+      <section class="bio-drawer glass" id="bio-drawer">
+        <div class="bio-drawer-head">
+          <h3><span>🔬</span> <span id="bio-drawer-title">پشت صحنه علمی همین لحظه</span></h3>
+          <span class="bio-live-dot" id="bio-live-dot">● محاسبه زنده Sum-of-Pairs</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box pos">
+            <span class="metric-label" id="m-matches-label">جفت‌های منطبق</span>
+            <strong id="m-matches" dir="ltr">0</strong>
+            <small id="m-match-pts"><span dir="ltr">+0</span> امتیاز</small>
+          </div>
+          <div class="metric-box neg">
+            <span class="metric-label" id="m-mismatches-label">جفت‌های نامنطبق</span>
+            <strong id="m-mismatches" dir="ltr">0</strong>
+            <small id="m-mismatch-pts"><span dir="ltr">0</span> امتیاز</small>
+          </div>
+          <div class="metric-box warn">
+            <span class="metric-label" id="m-gaps-label">شکاف داخلی (Gap)</span>
+            <strong id="m-gaps" dir="ltr">0</strong>
+            <small id="m-gap-pts"><span dir="ltr">0</span> جریمه آفین</small>
+          </div>
+          <div class="metric-box info">
+            <span class="metric-label" id="m-conservation-label">حفاظت میانگین</span>
+            <strong id="m-conservation" dir="ltr">0%</strong>
+            <small id="m-active-cols">0 ستون فعال</small>
+          </div>
+        </div>
+
+        <div class="science-footer">
+          <div class="consensus-preview">
+            <span class="cp-label" id="consensus-preview-label">توالی اجماع فعلی (Consensus):</span>
+            <code id="consensus-string" dir="ltr">---</code>
+          </div>
+          <p id="science-note" class="science-note"></p>
+        </div>
+
+        <div class="legend-row" id="legend-row"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Tooltip -->
+  <div id="tile-tooltip" class="tile-tooltip hidden" role="tooltip"></div>
+
+  <!-- Victory Banner Modal -->
+  <div id="victory-toast" class="victory-toast hidden" aria-live="polite">
+    <div class="victory-card glass">
+      <div class="victory-stars" id="victory-stars">★★★</div>
+      <h3 id="victory-title">فوق‌العاده! الگوریتم را شکست دادید!</h3>
+      <p id="victory-desc"></p>
+      <div class="victory-actions">
+        <button id="btn-vic-export" class="ghost-btn">📥 دریافت FASTA</button>
+        <button id="btn-vic-next" class="primary-btn">مرحله بعد ←</button>
+        <button id="btn-vic-close" class="mini-btn">ادامه بهبود</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASTA Import / Export Modal -->
+  <div id="fasta-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fasta-modal-title">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h3 id="fasta-modal-title">📥 داده واقعی هم‌ترازسازی (FASTA / Clustal)</h3>
+        <button class="icon-btn modal-close" data-close="fasta-modal" aria-label="بستن">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="tab-btn-export-fasta" data-tab="export-fasta">خروجی FASTA</button>
+        <button class="tab-btn" id="tab-btn-export-clustal" data-tab="export-clustal">نمای Clustal</button>
+        <button class="tab-btn" id="tab-btn-import-fasta" data-tab="import-fasta">ورود توالی خودتان</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-export-fasta">
+        <p class="modal-desc" id="fasta-desc">هم‌ترازی فعلی شما یک خروجی استاندارد <strong>FASTA</strong> است که مستقیماً در ابزارهای زیست‌انفورماتیک (مثل Jalview، MEGA یا BLAST) قابل استفاده است:</p>
+        <textarea id="fasta-export-text" class="code-area" dir="ltr" readonly></textarea>
+        <div class="modal-footer-btns">
+          <button id="btn-copy-fasta" class="primary-btn">کپی متن</button>
+          <button id="btn-download-fasta" class="ghost-btn">دانلود فایل .fasta</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-export-clustal">
+        <p class="modal-desc" id="clustal-desc">نماد <code>*</code> یعنی ستون ۱۰۰٪ یکسان، <code>:</code> یعنی شباهت بالا یا گروه شیمیایی مشترک، و <code>.</code> یعنی شباهت جزئی:</p>
+        <textarea id="clustal-export-text" class="code-area" dir="ltr" readonly></textarea>
+        <div class="modal-footer-btns">
+          <button id="btn-copy-clustal" class="primary-btn">کپی Clustal</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-import-fasta">
+        <p class="modal-desc" id="import-desc">هر مجموعه توالی DNA، RNA یا پروتئین (۲ تا ۱۰ توالی، حداکثر ۴۰ حرف) را با فرمت FASTA وارد کنید تا خودکار به یک مرحله قابل بازی تبدیل شود:</p>
+        <textarea id="fasta-import-text" class="code-area" dir="ltr" placeholder=">Human&#10;GCTATAAAGGC&#10;>Mouse&#10;TTATAAAGCG&#10;>Zebrafish&#10;ACTATAAAAC"></textarea>
+        <p id="import-error" class="import-error hidden"></p>
+        <div class="modal-footer-btns">
+          <button id="btn-load-sample" class="ghost-btn">قرار دادن نمونه</button>
+          <button id="btn-submit-import" class="primary-btn">ساخت مرحله از این توالی‌ها</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h3 id="help-modal-title">چطور یک بازی، مسئله واقعی زیست‌شناسی را حل می‌کند؟</h3>
+        <button class="icon-btn modal-close" data-close="help-modal" aria-label="بستن">✕</button>
+      </div>
+      <div class="help-content" id="help-content">
+        <p id="help-intro">هم‌ترازسازی چندگانه توالی‌ها (<strong>Multiple Sequence Alignment</strong>) یکی از سخت‌ترین مسائل محاسباتی در زیست‌انفورماتیک است. الگوریتم‌ها همیشه بهترین پاسخ را پیدا نمی‌کنند، اما مغز انسان در تشخیص <strong>الگوهای رنگی و چیدمان بصری</strong> فوق‌العاده قوی است!</p>
+        <ul id="help-bullets">
+          <li><strong>قاعده طلایی:</strong> هر ردیف یک توالی زیستی واقعی است. شما فقط می‌توانید کاشی‌ها را چپ و راست کنید یا شکاف (Gap) باز کنید — ترتیب حروف هرگز تغییر نمی‌کند.</li>
+          <li><strong>نمای بازی ↔ نمای علمی:</strong> هر زمان دکمه «نمای علمی» را بزنید، می‌بینید دقیقاً همان کاشی‌های رنگی، بازهای واقعی DNA/RNA یا اسیدهای آمینه پروتئین هستند.</li>
+          <li><strong>امتیازدهی واقعی (Sum-of-Pairs):</strong> هر جفت هم‌نام در یک ستون امتیاز مثبت (+۲ یا +۳)، عدم تطابق امتیاز منفی (−۱)، و باز کردن شکاف در وسط توالی جریمه آفین (−۳ بازکردن، −۱ ادامه) دارد.</li>
+          <li><strong>کنترل‌های سریع:</strong> با ماوس یا لمس بکشید، روی یک کاشی کلیک کنید و از کلیدهای <code>←</code> / <code>→</code> استفاده کنید، یا با <code>Ctrl+Z</code> حرکت را برگردانید.</li>
+          <li><strong>توالی خودتان:</strong> از پنجره <strong>FASTA</strong> می‌توانید توالی‌های دلخواه خود را وارد کرده و با بازی کردن آن‌ها را هم‌تراز کنید!</li>
+        </ul>
+      </div>
+      <div class="modal-footer-btns">
+        <button class="primary-btn modal-close" id="btn-help-gotit" data-close="help-modal">فهمیدم، بزن بریم!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast message -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="sequences.js"></script>
+  <script src="i18n.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
