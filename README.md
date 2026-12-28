@@ -1,4 +1,4 @@
-# BioAlign | بایوالاین
+# BioAlign
 
 An interactive biological sequence alignment game inspired by citizen-science projects like Phylo. Behind every colored tile move is a real **Multiple Sequence Alignment (MSA)** engine with affine gap penalties, live Sum-of-Pairs scoring, consensus building, and FASTA/Clustal import & export.
 
