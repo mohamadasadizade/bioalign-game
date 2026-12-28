@@ -18,8 +18,3 @@ Open `index.html` directly in your browser, or serve the folder with any static 
 python -m http.server 8000
 ```
 
-## Deploy to GitHub Pages
-1. Push all files in this folder to the root of a GitHub repository.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch** → `main` → `/ (root)` and click **Save**.
-4. Your live site will be available at `https://<username>.github.io/<repo-name>/`.
